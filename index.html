@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social infrastructure buildings</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <p class="kicker">OpenStreetMap</p>
+    <h1>Social infrastructure buildings</h1>
+    <p class="lede">Give place names or upload boundaries, up to 10 in one run. Download the building footprints inside them for schools, care homes, and clinics.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <label class="field" for="names">Place names</label>
+      <textarea id="names" rows="3" placeholder="Vienna; Graz"></textarea>
+      <p class="drop-hint">Up to 10 names, separated by semicolons or new lines.</p>
+      <p class="or">or</p>
+      <label class="dropzone" id="dropzone">
+        <input id="boundary" type="file" multiple accept=".geojson,.json,.kml,.kmz,.gpx,.zip,.wkt,.txt">
+        <span class="drop-title">Drop boundary files here, or browse</span>
+        <span class="drop-hint">Up to 10 files · polygon or multipolygon · GeoJSON, KML, KMZ, GPX, WKT, zipped Shapefile · WGS84</span>
+      </label>
+      <p id="file-meta" class="file-meta"></p>
+
+      <fieldset>
+        <legend>Include</legend>
+        <label class="check"><input type="checkbox" name="category" value="school" checked> Schools and kindergartens</label>
+        <label class="check"><input type="checkbox" name="category" value="care" checked> Care homes / senior housing</label>
+        <label class="check"><input type="checkbox" name="category" value="health" checked> Hospitals and doctors</label>
+      </fieldset>
+
+      <div class="actions">
+        <button id="extract" type="button" disabled>Extract footprints</button>
+        <button id="sample" type="button" class="ghost">Use a sample area</button>
+      </div>
+
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <div id="summary" class="summary" hidden></div>
+      <button id="download" type="button" hidden>Download GeoJSON</button>
+      <p class="note">Footprints come from buildings tagged as the facility, buildings inside a mapped site, or the nearest building to a facility point. If a site has no building in OpenStreetMap, the site outline is included and marked <code>site_outline</code>.</p>
+    </section>
+
+    <section class="stage">
+      <div id="map" role="region" aria-label="Map of the boundary and footprints"></div>
+      <ul class="legend">
+        <li><i class="swatch school"></i>Schools and kindergartens</li>
+        <li><i class="swatch care"></i>Care homes / senior housing</li>
+        <li><i class="swatch health"></i>Hospitals and doctors</li>
+        <li><i class="swatch outline"></i>Site outline</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data &copy; OpenStreetMap contributors, queried through the Overpass API. Publish this folder with GitHub Pages from the <code>main</code> branch, root directory.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://unpkg.com/shpjs@4.0.4/dist/shp.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mapbox/togeojson@0.16.2/togeojson.js"></script>
+  <script src="extract.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
